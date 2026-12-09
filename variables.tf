@@ -5,12 +5,18 @@ Required:
     - api_management_name
     - resource_group_name
     - user_id
+Optional:
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     api_management_name = string
     resource_group_name = string
     user_id             = string
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
